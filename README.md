@@ -131,11 +131,11 @@ chat-e2ee/
 ## Development Roadmap
 
 - [x] Phase 1: Basic structure & compilation
-- [ ] Phase 2: Key generation & storage
-- [ ] Phase 3: Handshake protocol
-- [ ] Phase 4: Encrypted messaging
-- [ ] Phase 5: Server-relayed communication
-- [ ] Phase 6: P2P mode with NAT traversal
+- [x] Phase 2: Key generation & storage
+- [x] Phase 3: Handshake protocol
+- [x] Phase 4: Encrypted messaging
+- [x] Phase 5: Server-relayed communication
+- [x] Phase 6: P2P mode with NAT traversal
 - [ ] Phase 7: Group chats (Sender Keys)
 - [ ] Phase 8: File transfer
 - [ ] Phase 9: UX polish & hardening
