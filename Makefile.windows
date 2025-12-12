@@ -1,0 +1,61 @@
+# Windows-specific Makefile (using MinGW/MSYS2)
+CC = gcc
+CFLAGS = -Wall -Wextra -O2 -g -std=c11
+LDFLAGS = -lsodium -lws2_32
+
+# Directories
+SRC_DIR = src
+OBJ_DIR = obj
+BIN_DIR = bin
+
+# Source files
+CRYPTO_SRC = $(SRC_DIR)/crypto/keys.c $(SRC_DIR)/crypto/aead.c $(SRC_DIR)/crypto/handshake.c $(SRC_DIR)/crypto/sig.c
+NET_SRC = $(SRC_DIR)/net/server.c $(SRC_DIR)/net/client.c
+STORAGE_SRC = $(SRC_DIR)/storage/messages.c $(SRC_DIR)/storage/ks.c
+UTIL_SRC = $(SRC_DIR)/util/json.c $(SRC_DIR)/util/base64.c $(SRC_DIR)/util/logging.c
+CLI_SRC = $(SRC_DIR)/cli.c
+
+SERVER_SRC = $(SRC_DIR)/server_main.c $(NET_SRC) $(CRYPTO_SRC) $(STORAGE_SRC) $(UTIL_SRC)
+CLIENT_SRC = $(SRC_DIR)/client_main.c $(CLI_SRC) $(NET_SRC) $(CRYPTO_SRC) $(STORAGE_SRC) $(UTIL_SRC)
+
+# Object files
+SERVER_OBJ = $(SERVER_SRC:$(SRC_DIR)/%.c=$(OBJ_DIR)/%.o)
+CLIENT_OBJ = $(CLIENT_SRC:$(SRC_DIR)/%.c=$(OBJ_DIR)/%.o)
+
+# Targets
+SERVER_BIN = $(BIN_DIR)/lament-server.exe
+CLIENT_BIN = $(BIN_DIR)/lament-cli.exe
+
+.PHONY: all clean server client
+
+all: server client
+
+server: $(SERVER_BIN)
+client: $(CLIENT_BIN)
+
+# Create directories
+$(OBJ_DIR):
+	if not exist $(OBJ_DIR)\net mkdir $(OBJ_DIR)\net
+	if not exist $(OBJ_DIR)\crypto mkdir $(OBJ_DIR)\crypto
+	if not exist $(OBJ_DIR)\storage mkdir $(OBJ_DIR)\storage
+	if not exist $(OBJ_DIR)\util mkdir $(OBJ_DIR)\util
+
+$(BIN_DIR):
+	if not exist $(BIN_DIR) mkdir $(BIN_DIR)
+
+# Server
+$(SERVER_BIN): $(SERVER_OBJ) | $(BIN_DIR)
+	$(CC) $(SERVER_OBJ) -o $@ $(LDFLAGS)
+
+# Client
+$(CLIENT_BIN): $(CLIENT_OBJ) | $(BIN_DIR)
+	$(CC) $(CLIENT_OBJ) -o $@ $(LDFLAGS)
+
+# Compile rules
+$(OBJ_DIR)/%.o: $(SRC_DIR)/%.c | $(OBJ_DIR)
+	$(CC) $(CFLAGS) -c $< -o $@
+
+clean:
+	if exist $(OBJ_DIR) rmdir /s /q $(OBJ_DIR)
+	if exist $(BIN_DIR) rmdir /s /q $(BIN_DIR)
+

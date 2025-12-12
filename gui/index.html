@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Lament - E2EE Chat</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="app-container" id="app">
+        <!-- Sidebar -->
+        <div class="sidebar">
+            <div class="sidebar-header">
+                <h1>💬 Lament</h1>
+                <div class="status-indicator" id="statusIndicator">
+                    <span class="status-dot"></span>
+                    <span id="statusText">Disconnected</span>
+                </div>
+            </div>
+            
+            <!-- Connection Panel -->
+            <div class="connection-panel" id="connectionPanel">
+                <h3>Connect to Server</h3>
+                <input type="text" id="serverHost" placeholder="Host (e.g., localhost)" value="localhost">
+                <input type="number" id="serverPort" placeholder="Port" value="9000">
+                <button id="connectBtn" class="btn-primary">Connect</button>
+            </div>
+            
+            <!-- Contacts List -->
+            <div class="contacts-list" id="contactsList" style="display: none;">
+                <div class="contacts-header">
+                    <h3>Contacts</h3>
+                    <button class="btn-icon" id="addContactBtn" title="Add Contact">+</button>
+                </div>
+                <div id="contactsContainer"></div>
+            </div>
+        </div>
+        
+        <!-- Main Chat Area -->
+        <div class="chat-area">
+            <div class="welcome-screen" id="welcomeScreen">
+                <div class="welcome-content">
+                    <h2>🔐 Welcome to Lament</h2>
+                    <p>End-to-End Encrypted Chat</p>
+                    <p class="hint">Connect to a server to start chatting</p>
+                </div>
+            </div>
+            
+            <div class="chat-window" id="chatWindow" style="display: none;">
+                <div class="chat-header">
+                    <div class="chat-info">
+                        <h3 id="chatTitle">Select a contact</h3>
+                    </div>
+                </div>
+                
+                <div class="messages-container" id="messagesContainer">
+                    <!-- Messages will be inserted here -->
+                </div>
+                
+                <div class="message-input-container">
+                    <input type="text" id="messageInput" placeholder="Type a message..." disabled>
+                    <button id="sendBtn" class="btn-send" disabled>Send</button>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Add Contact Modal -->
+        <div class="modal" id="addContactModal" style="display: none;">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h3>Add Contact</h3>
+                    <button class="btn-close" id="closeModalBtn">&times;</button>
+                </div>
+                <div class="modal-body">
+                    <input type="text" id="contactName" placeholder="Contact name">
+                    <input type="text" id="contactPubkey" placeholder="Public key (hex)">
+                    <button id="submitContactBtn" class="btn-primary">Add</button>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <script src="app.js"></script>
+</body>
+</html>
+

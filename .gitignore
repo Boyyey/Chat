@@ -1,0 +1,34 @@
+# Build artifacts
+obj/
+bin/
+*.o
+*.exe
+*.dll
+*.so
+*.a
+
+# Key files (don't commit private keys!)
+*.key
+id_private.key
+id_public.key
+
+# Config and data
+*.enc
+messages.enc
+.lament/
+
+# IDE
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Debug
+*.dSYM/
+*.pdb
+
